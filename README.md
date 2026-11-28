@@ -4,7 +4,7 @@
 
 ![Just Go 5K](store/hero-1440x720.png)
 
-Just Go 5K is a free, open-source Connect IQ watch app. It is being prepared for the **Garmin Connect IQ Store** (private beta first, then public release). Until then you can build it yourself or sideload the `.prg` (see below).
+Just Go 5K is a free, open-source Connect IQ watch app. It is being prepared for the **Garmin Connect IQ Store** (a private test release first, then the public 0.1.0 release). Until then you can build it yourself or sideload the `.prg` (see below).
 
 ## What makes it different
 
@@ -38,8 +38,10 @@ Full store text: [store/LISTING.md](store/LISTING.md). Design spec: [docs/DESIGN
 
 ## Status
 
-- All screens built and checked in the Connect IQ simulator across representative watches; 20 unit tests cover the weekly rules (including daylight-saving weeks), routes, pace and storage limits.
-- Next: outdoor testing on a real vívoactive 5, then a private beta on the Connect IQ Store, then public release.
+- Version 0.1.0: tested on a real vívoactive 5 and checked in the Connect IQ simulator across representative watches, including small screens.
+- 22 unit tests cover the weekly rules (including daylight-saving weeks), routes, pace, storage limits, button holds and memory (every screen is freed after use).
+- Battery: nothing runs while the app is closed; during a run all timers tick once a second, GPS is on only for outdoor runs, and heart rate is added without switching other sensors off.
+- Next: Connect IQ Store review, then the public release.
 
 ## Build it yourself
 

@@ -1,5 +1,5 @@
-# Private beta build: separate app id (same signing key) so it never clashes with the public release.
-project.manifest = manifest-beta.xml
+# Private test build (0.0.x): separate app id (same signing key) so it never clashes with the store release.
+project.manifest = manifest-private.xml
 base.excludeAnnotations = autorun;pagetour
 
 # Exact-size launcher icons per device (generated)

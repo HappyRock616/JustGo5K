@@ -142,7 +142,7 @@ class SettingsDelegate extends WatchUi.BehaviorDelegate {
         // earlier countdown running in the background
         if (v.hold != null) { v.hold.cancel(); }
         v.holdRow = row;
-        v.hold = new Hold(3000, row == 5 ? method(:doRestart) : method(:doRedoLast));
+        v.hold = new Hold(3000, self, row == 5 ? :doRestart : :doRedoLast);
         v.hold.start();
     }
 

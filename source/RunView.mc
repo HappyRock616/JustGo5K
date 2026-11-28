@@ -35,7 +35,7 @@ class RunView extends WatchUi.View {
         }
 
         // Session ring: same thickness everywhere; blinks during 3-2-1
-        var blinkOn = !transition || (System.getTimer() % 1000) < 500;
+        var blinkOn = !transition || s.remainingSec() % 2 == 1;
         // dark track behind the ring so it reads on coloured backgrounds
         dc.setColor(Theme.BG, Graphics.COLOR_TRANSPARENT);
         dc.setPenWidth(f.ringW() + f.d(6));

@@ -21,7 +21,7 @@ module Live {
 // Phases are warm-up, the plan's main set, then cool-down. Only the main set
 // is recorded as the Garmin activity.
 class RunSession {
-    const TICK_MS = 250;
+    const TICK_MS = 1000;       // once a second: timers, live data, redraw (as Garmin's samples)
     const MAX_TRACK = 180;
     const SPEED_STALE_MS = 10000;     // no fresh speed for 10 s (GPS lost): pace shows "--"
     const PAUSE_LIMIT_MS = 1800000;   // 30 min paused: end and save automatically
@@ -77,7 +77,9 @@ class RunSession {
 
     // ---------- lifecycle ----------
     function begin() as Void {
-        Sensor.setEnabledSensors([Sensor.SENSOR_HEARTRATE] as Array<Sensor.SensorType>);
+        // Add heart rate only. setEnabledSensors() would switch off every other
+        // sensor type (e.g. a paired foot pod), so it is never used.
+        Sensor.enableSensorType(Sensor.SENSOR_HEARTRATE);
         if (!indoor) {
             Position.enableLocationEvents(Position.LOCATION_CONTINUOUS, method(:onPosition));
         }
@@ -90,6 +92,8 @@ class RunSession {
     function shutdownSensors() as Void {
         if (timer != null) { timer.stop(); timer = null; }
         if (!indoor) { Position.enableLocationEvents(Position.LOCATION_DISABLE, method(:onPosition)); }
+        // Sensors are never switched off here: the app can't read their earlier
+        // state, and the system releases what this app enabled when it closes.
     }
 
     // ---------- queries used by the views ----------

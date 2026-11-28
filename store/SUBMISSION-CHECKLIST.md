@@ -3,7 +3,8 @@
 ## Files (all in this folder)
 | File | Purpose |
 |---|---|
-| release/JustGo5K-1.0.0.iq | Public release package (111 watches) |
+| release/JustGo5K-0.1.0.iq | Store release package (111 watches) |
+| release/JustGo5K-0.0.1.iq | Private test package: separate app id, only you can install it |
 | LISTING.md | Name, description, what's new, keywords |
 | PRIVACY.md | Privacy statement |
 | hero-1440x720.png | Hero / featured image |
@@ -12,7 +13,10 @@
 | screenshots/*.png | 600×600 screenshots, recommended order in LISTING.md |
 
 Rebuild packages after code changes:
-`monkeyc -e -r -f monkey.jungle -o store/release/JustGo5K-1.0.0.iq -y <developer key>`
+`monkeyc -e -r -f monkey.jungle -o store/release/JustGo5K-0.1.0.iq -y <developer key>`
+`monkeyc -e -r -f private.jungle -o store/release/JustGo5K-0.0.1.iq -y <developer key>`
+
+Versions: test releases are 0.0.x (private.jungle), the first store release is 0.1.0. Bump the `version` attribute in the manifest before each upload.
 
 ## Before uploading
 - [ ] Real-watch test on the vívoactive 5: an outdoor run (GPS, heart rate, vibrations, pace map), an indoor run, pause, discard, redo
@@ -32,7 +36,7 @@ Rebuild packages after code changes:
 3. Run it, sync, check. Delete it from GARMIN/Apps before installing the store version, so you don't end up with two copies.
 
 ## Publish
-1. Upload `release/JustGo5K-1.0.0.iq` (do **not** tick Beta App).
+1. Upload `release/JustGo5K-0.1.0.iq` (leave Garmin's private-test checkbox unticked; it is only for the 0.0.x package).
 2. Paste the description, what's new and keywords from LISTING.md.
 3. Add the screenshots, hero image and store icon. Price: free.
 4. Support email: your dedicated address. Privacy: the PRIVACY.md text.

@@ -28,6 +28,7 @@ module Dbg {
 (:pagetour)
 class Tour {
     var step as Number = 0;
+    var loops as Number = 0;
     var timer as Timer.Timer;
     var summary as SummaryView or Null = null;
 
@@ -103,6 +104,11 @@ class Tour {
             s5.hr = 124;
             s5.setSpeed(1.55);
             show(new RunView(s5), new RunDelegate(s5));
+        } else if (loops < 4) {
+            // Soak: run the tour again and print memory each lap (should stay flat)
+            loops++;
+            step = 0;
+            System.println("SOAK lap " + loops + " used " + System.getSystemStats().usedMemory);
         } else {
             timer.stop();
         }

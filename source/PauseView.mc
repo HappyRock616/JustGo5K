@@ -70,6 +70,11 @@ class PauseView extends WatchUi.View {
         Draw.text(dc, f.cx, f.y(258), Graphics.FONT_XTINY, "Total " + Draw.mmss(s.elapsedSec()), Theme.TEXT_DIM);
     }
 
+    // Leaving the screen stops a hold in progress (one timer less)
+    function onHide() as Void {
+        if (discardHold != null) { discardHold.cancel(); }
+    }
+
     function hit(x as Number, y as Number) as Number {
         for (var i = 0; i < 3; i++) {
             var x0 = i == 2 ? wideX : btnX, w = i == 2 ? wideW : btnW;
@@ -98,7 +103,7 @@ class PauseDelegate extends WatchUi.BehaviorDelegate {
         BehaviorDelegate.initialize();
         v = view;
         s = session;
-        v.discardHold = new Hold(3000, method(:doDiscard));
+        v.discardHold = new Hold(3000, self, :doDiscard);
     }
 
     function onBack() as Boolean { doResume(); return true; }

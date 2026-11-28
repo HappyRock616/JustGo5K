@@ -278,6 +278,16 @@ Primary test device: vívoactive 5.
 
 ## 8. Technical notes
 
+- **Sensors and sampling (battery):** nothing runs while the app is closed
+  (no Background permission). During a run only: heart rate is added with
+  `enableSensorType` (never `setEnabledSensors`, which switches other sensor
+  types off) and is never switched off by the app; the system releases it on
+  exit. GPS continuous (GPS-only, standard rate) on outdoor runs, disabled
+  when the run ends. All timers 1 Hz, as Garmin’s samples and most run apps: run
+  tick (3-2-1 pulses and blink follow the seconds), pause, summary, holds.
+  Route point every 3 s (doubling on long runs), indoor speed every 10 s.
+  SpO2: last stored reading, read once at save.
+
 - Records a real activity (FIT) via `ActivityRecording` with **one lap per
   interval**: sport running; sub-sport treadmill for indoor runs.
 - Sync: the FIT activity is synced like any watch activity — automatically by

@@ -3,18 +3,22 @@ import Toybox.System;
 import Toybox.Timer;
 import Toybox.WatchUi;
 
-// Press-and-hold confirmation. Fills over `ms`, fires `done` when complete,
-// resets if released early.
+// Press-and-hold confirmation. Fills over `ms`, calls `target.sym()` when
+// complete, resets if released early. The target is held weakly: the view owns
+// the Hold and the delegate owns the view, so a strong reference back to the
+// delegate would be a cycle that Monkey C's reference counting never frees.
 class Hold {
     var ms as Number;
-    var done as Method;
+    var target as WeakReference;
+    var sym as Symbol;
     var started as Number = 0;
     var active as Boolean = false;
     var timer as Timer.Timer or Null = null;
 
-    function initialize(durationMs as Number, callback as Method) {
+    function initialize(durationMs as Number, obj as Object, fn as Symbol) {
         ms = durationMs;
-        done = callback;
+        target = obj.weak();
+        sym = fn;
     }
 
     function start() as Void {
@@ -22,7 +26,7 @@ class Hold {
         active = true;
         started = System.getTimer();
         timer = new Timer.Timer();
-        timer.start(method(:tick), 100, true);
+        timer.start(method(:tick), 1000, true);
     }
 
     function cancel() as Void {
@@ -41,7 +45,8 @@ class Hold {
         WatchUi.requestUpdate();
         if (frac() >= 1.0) {
             cancel();
-            done.invoke();
+            var t = target.get();
+            if (t != null) { (t as Object).method(sym).invoke(); }
         }
     }
 }

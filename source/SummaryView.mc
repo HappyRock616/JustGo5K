@@ -24,12 +24,13 @@ class SummaryView extends WatchUi.View {
     function onShow() as Void {
         if (timer == null) {
             timer = new Timer.Timer();
-            timer.start(method(:tick), 100, true);
+            timer.start(method(:tick), 1000, true);
         }
     }
 
     function onHide() as Void {
         if (timer != null) { timer.stop(); timer = null; }
+        if (redoHold != null) { redoHold.cancel(); }
     }
 
     function autoFrac() as Float {
@@ -37,11 +38,14 @@ class SummaryView extends WatchUi.View {
         return f > 1.0 ? 1.0 : f;
     }
 
-    var onAutoSave as Method or Null = null;
+    var saver as WeakReference or Null = null;   // the delegate, held weakly (no cycle)
 
     function tick() as Void {
         WatchUi.requestUpdate();
-        if (!saved && autoFrac() >= 1.0 && onAutoSave != null) { onAutoSave.invoke(); }
+        if (!saved && autoFrac() >= 1.0 && saver != null) {
+            var d = saver.get();
+            if (d != null) { (d as SummaryDelegate).doSave(); }
+        }
     }
 
     function onUpdate(dc as Dc) as Void {
@@ -119,8 +123,8 @@ class SummaryDelegate extends WatchUi.BehaviorDelegate {
         BehaviorDelegate.initialize();
         v = view;
         s = session;
-        v.redoHold = new Hold(3000, method(:doRedo));
-        v.onAutoSave = method(:doSave);
+        v.redoHold = new Hold(3000, self, :doRedo);
+        v.saver = self.weak();
     }
 
     function onSelect() as Boolean { doSave(); return true; }
@@ -140,6 +144,9 @@ class SummaryDelegate extends WatchUi.BehaviorDelegate {
         if (evt.getKey() == WatchUi.KEY_UP) { v.redoHold.cancel(); }
         return false;
     }
+    // On 5-button watches a long Up press is also the "menu" behavior. Swallow
+    // it here so it never opens anything or interrupts the redo hold.
+    function onMenu() as Boolean { return true; }
 
     function onTap(evt as WatchUi.ClickEvent) as Boolean {
         if (v.hitRight(evt.getCoordinates()[0])) { doSave(); }

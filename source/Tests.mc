@@ -4,6 +4,7 @@ import Toybox.System;
 import Toybox.Test;
 import Toybox.Time;
 import Toybox.Time.Gregorian;
+import Toybox.WatchUi;
 
 // Unit tests for the plan and weekly rules. Compiled only with --unit-test.
 // Run: monkeyc -t ... then monkeydo <prg> <device> -t
@@ -318,5 +319,56 @@ function glanceSaysRuns(logger as Logger) as Boolean {
     l = new JustGo5KGlance().lines();
     ok = T.check(logger, l[l.size() - 1].equals("1 run · 5d left"), "single run: " + l[l.size() - 1]) && ok;
     Program.testNow = null;
+    return ok;
+}
+
+// Buttons-only watches: hold Up on the summary to redo. Checks the delegate
+// starts the hold on Up press, ignores the long-press "menu" behavior, and
+// cancels on release. (Whether a real 5-button watch's firmware delivers the
+// release is a real-watch check.)
+(:test)
+function summaryUpHoldRedo(logger as Logger) as Boolean {
+    var s = new RunSession(1, 1, false, false);
+    var v = new SummaryView(s);
+    var d = new SummaryDelegate(v, s);
+    var up = new WatchUi.KeyEvent(WatchUi.KEY_UP, WatchUi.PRESS_TYPE_DOWN);
+    var ok = T.check(logger, d.onKeyPressed(up), "Up press handled");
+    ok = T.check(logger, v.redoHold.active, "redo hold started") && ok;
+    ok = T.check(logger, d.onMenu() && v.redoHold.active, "long-press menu swallowed, hold continues") && ok;
+    d.onKeyReleased(new WatchUi.KeyEvent(WatchUi.KEY_UP, WatchUi.PRESS_TYPE_UP));
+    ok = T.check(logger, !v.redoHold.active && !v.saved, "release before 3 s cancels, nothing redone") && ok;
+    return ok;
+}
+
+// Memory leaks: Monkey C counts references and never frees cycles. Each screen
+// with a hold or auto-save must be freed once its view and delegate are dropped.
+(:test)
+function screensAreFreed(logger as Logger) as Boolean {
+    var s = new RunSession(1, 1, false, false);
+    var sv = new SummaryView(s);
+    var sd = new SummaryDelegate(sv, s);
+    var w1 = sv.weak();
+    sv = null; sd = null;
+    var ok = T.check(logger, !w1.stillAlive(), "summary screen freed");
+
+    var pv = new PauseView(s);
+    var pd = new PauseDelegate(pv, s);
+    var w2 = pv.weak();
+    pv = null; pd = null;
+    ok = T.check(logger, !w2.stillAlive(), "pause screen freed") && ok;
+
+    var gv = new GraduationView();
+    var gd = new GraduationDelegate(gv);
+    var w3 = gv.weak();
+    gv = null; gd = null;
+    ok = T.check(logger, !w3.stillAlive(), "graduation screen freed") && ok;
+
+    var tv = new SettingsView();
+    var td = new SettingsDelegate(tv);
+    td.startHold(4);
+    tv.hold.cancel();
+    var w4 = tv.weak();
+    tv = null; td = null;
+    ok = T.check(logger, !w4.stillAlive(), "settings screen freed after a hold") && ok;
     return ok;
 }

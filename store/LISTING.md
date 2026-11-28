@@ -37,7 +37,7 @@ From your first jog to running 30 minutes without stopping, in 9 weeks — coach
 **See your progress**
 • Run history chart: stacked run/walk time for every run, with calories on top and missed runs marked.
 • Stats table: distance, pace, heart rate average and max, calories, and your watch's latest SpO2 reading where supported.
-• Pace map: this week's routes coloured by pace on a fixed scale (blue walking through to red sprinting), so every run reads the same way. Indoor runs show a pace ring instead. Every route is also kept in full in its Garmin activity.
+• Pace map: this week's routes colored by pace on a fixed scale (blue walking through to red sprinting), so every run reads the same way. Indoor runs show a pace ring instead. Every route is also kept in full in its Garmin activity.
 • A graduation screen compares your first run with your last.
 
 **Indoor or outdoor**
@@ -47,14 +47,14 @@ Choose Start Outdoor (GPS) or Start Indoor (treadmill, pace from wrist motion) e
 Every run is saved as a normal Garmin running activity, with one lap per run/walk interval. It syncs to Garmin Connect, and from there to Strava and other services, just like your other runs. Warm-up and cool-down are kept out of the activity so your stats reflect the real workout.
 
 **Make it yours**
-5 colour themes · units follow your watch (or choose miles/km) · vibration only or vibration plus tone · optional dim screen during runs. Settings can be changed on the watch or in the Garmin Connect app.
+5 color themes · units follow your watch (or choose miles/km) · vibration only or vibration plus tone · optional dim screen during runs. Settings can be changed on the watch or in the Garmin Connect app.
 
 **Controls**
 Press Start to open today's run, then Start again to go. During a run, Start or Back pauses. Holds are needed to discard a run, redo a run or restart the plan, so nothing is lost by accident.
 
-Before starting any exercise programme, check with your doctor if you have any health concerns.
+Before starting any exercise program, check with your doctor if you have any health concerns.
 
-## What's new (version 1.0.0)
+## What's new (version 0.1.0)
 First release.
 
 ## Support / contact email (shown publicly)
@@ -68,7 +68,7 @@ Recommended 5, in this order:
 1. 01-home.png — weekly progress
 2. 02-run.png — run interval
 3. 04-summary.png — run summary
-4. 05-pace-map.png — pace-coloured route
+4. 05-pace-map.png — pace-colored route
 5. 06-history.png — run history chart
 
 Extras if more slots are allowed: 03-walk, 07-start, 08-countdown, 09-stats, 10-graduation.

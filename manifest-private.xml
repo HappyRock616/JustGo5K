@@ -1,6 +1,6 @@
 <?xml version="1.0"?>
 <iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
-    <iq:application id="6011cc09449a4a5abdd53a5c2d5975a0" type="watch-app" name="@Strings.AppName" entry="JustGo5KApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+    <iq:application id="6011cc09449a4a5abdd53a5c2d5975a0" type="watch-app" name="@Strings.AppName" entry="JustGo5KApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0" version="0.0.1">
         <iq:products>
             <iq:product id="approachs50"/>
             <iq:product id="approachs7042mm"/>

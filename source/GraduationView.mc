@@ -102,6 +102,11 @@ class GraduationView extends WatchUi.View {
         Draw.text(dc, f.cx, btnY + btnH / 2, Graphics.FONT_XTINY, Draw.pick(dc, ["Hold to start over", "Hold: start over", "Start over"], btnW - f.d(8), Graphics.FONT_XTINY), 0xF09595);
     }
 
+    // Leaving the screen stops a hold in progress (one timer less)
+    function onHide() as Void {
+        if (hold != null) { hold.cancel(); }
+    }
+
     function hitButton(x as Number, y as Number) as Boolean {
         return x >= btnX && x <= btnX + btnW && y >= btnY - btnH / 2 && y <= btnY + btnH * 3 / 2;
     }
@@ -113,7 +118,7 @@ class GraduationDelegate extends WatchUi.BehaviorDelegate {
     function initialize(view as GraduationView) {
         BehaviorDelegate.initialize();
         v = view;
-        v.hold = new Hold(3000, method(:doRestart));
+        v.hold = new Hold(3000, self, :doRestart);
     }
 
     function onBack() as Boolean { WatchUi.popView(WatchUi.SLIDE_DOWN); return true; }
